@@ -1,0 +1,20 @@
+services:
+  parliament:
+    build: .
+    container_name: parliament-chamber
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      HOST: 0.0.0.0
+      DATA_DIR: /data
+      TRUST_PROXY: "0"
+      # 取消注释并设置一个只属于自己的初始化代码。
+      # SETUP_CODE: "change-me-before-first-run"
+    volumes:
+      - parliament-data:/data
+
+volumes:
+  parliament-data:

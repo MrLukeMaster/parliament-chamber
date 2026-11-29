@@ -1,0 +1,20 @@
+{
+  "name": "parliament-chamber",
+  "version": "1.0.0",
+  "private": true,
+  "description": "议事厅：可实时协作、表决与归档的议会工作流模拟程序",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node scripts/dev-runner.js",
+    "debug": "node scripts/dev-runner.js",
+    "start:demo": "node scripts/seed-demo.js --if-empty && node scripts/dev-runner.js",
+    "seed": "node scripts/seed-demo.js --force",
+    "seed:demo": "node scripts/seed-demo.js --if-empty",
+    "reset": "node scripts/reset-data.js",
+    "test": "node --test test/*.test.js"
+  }
+}

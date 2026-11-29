@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="议事厅：分配议题、登记发言、实时表决并归档结果的议会工作流模拟程序。"
+    />
+    <meta name="theme-color" content="#0c1720" />
+    <title>议事厅 · Parliament Chamber</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到主要内容</a>
+    <div id="app">
+      <div class="boot-splash">
+        <span class="boot-seal">议</span>
+        <span class="eyebrow">PARLIAMENT CHAMBER</span>
+        <p class="boot-text">正在打开议事厅…</p>
+      </div>
+    </div>
+    <div id="toasts" class="toasts" aria-live="assertive" aria-atomic="false"></div>
+
+    <noscript>
+      <div style="max-width: 640px; margin: 80px auto; padding: 24px; font-family: sans-serif">
+        议事厅需要启用 JavaScript 才能运行。请在浏览器设置中启用 JavaScript 后刷新页面。
+      </div>
+    </noscript>
+    <script type="module" src="/js/app.js"></script>
+  </body>
+</html>

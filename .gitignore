@@ -1,0 +1,24 @@
+# Runtime data — never commit passwords, votes, or member archives.
+data/*
+!data/.gitkeep
+
+# Local tooling and browser test artifacts
+node_modules/
+.shots/
+.tmp/
+.edge*/
+.browser/
+.tools/
+.pnpm-store/
+*.zip
+*.log
+npm-debug.log*
+.env
+.env.*
+!.env.example
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

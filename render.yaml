@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: parliament-chamber
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: starter
+    autoDeploy: true
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      - key: TRUST_PROXY
+        value: "1"
+      - key: DATA_DIR
+        value: /data
+      # 强烈建议在 Render 控制台设置 SETUP_CODE，而不是提交到仓库。
+      # - key: SETUP_CODE
+      #   sync: false
+    disk:
+      name: parliament-data
+      mountPath: /data
+      sizeGB: 1
