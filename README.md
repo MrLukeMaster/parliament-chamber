@@ -96,7 +96,8 @@ npm run dev
 - `docker-compose.yml`：VPS 一键启动；
 - `.github/workflows/ci.yml`：GitHub Actions 在 Node 20 / 22 / 24 上运行测试。
 
-完整步骤见 **[DEPLOY.md](DEPLOY.md)**，包括 GitHub 导入、Render 持久磁盘、Railway、Docker/VPS、环境变量和常见问题。
+完整步骤见 **[DEPLOY.md](DEPLOY.md)**，包括 GitHub 导入、Render 持久磁盘、Railway、Docker/VPS、环境变量和常见问题。  
+如果使用**阿里云 ECS**，请直接看 **[ALIYUN.md](ALIYUN.md)**（含安全组、备案、Docker、Caddy HTTPS、备份和更新）。
 
 ### 把本地代码导入 GitHub
 
@@ -201,8 +202,11 @@ npm test
 ├── README-LOCAL.md           # 本地调试说明
 ├── Dockerfile
 ├── docker-compose.yml
+├── docker-compose.prod.yml   # 阿里云/生产环境
+├── deploy/                   # Caddy / Nginx 反向代理示例
 ├── render.yaml
 ├── DEPLOY.md
+├── ALIYUN.md                 # 阿里云 ECS 部署指南
 └── data/                     # 运行时数据（已 gitignore）
 ```
 

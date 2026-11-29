@@ -1,5 +1,7 @@
 # 部署与 GitHub 导入指南
 
+> 使用阿里云 ECS 的用户请直接看 **[ALIYUN.md](ALIYUN.md)**，其中有安全组、备案、Docker、Caddy HTTPS、备份和更新的完整步骤。
+
 本项目是**带服务端的实时 Web 应用**，不是纯静态页面。
 
 > **GitHub Pages 不能运行它。** GitHub Pages 只提供静态文件托管，无法执行 Node.js、无法保存房间密码、无法建立 SSE 实时连接。  

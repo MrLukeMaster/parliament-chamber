@@ -11,6 +11,8 @@ node_modules/
 .tools/
 .pnpm-store/
 *.zip
+parliament-chamber-github-desktop/
+parliament-chamber-local-debug/
 *.log
 npm-debug.log*
 .env

@@ -1,0 +1,35 @@
+name: parliament
+
+services:
+  parliament:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: parliament-chamber
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      HOST: 0.0.0.0
+      DATA_DIR: /data
+      TRUST_PROXY: "1"
+    ports:
+      # Only the host's reverse proxy (Caddy/Nginx) should reach the app.
+      - "127.0.0.1:3000:3000"
+    volumes:
+      - parliament-data:/data
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:3000/api/health').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"
+      interval: 30s
+      timeout: 5s
+      start_period: 10s
+      retries: 3
+
+volumes:
+  parliament-data:
